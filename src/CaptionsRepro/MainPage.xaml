@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="CaptionsRepro.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    Title="MediaElement captions repro">
+
+    <Grid
+        Padding="16"
+        RowDefinitions="Auto,Auto,Auto,*"
+        RowSpacing="12">
+
+        <Label Text="Open a video, press the captions button (CC) of the player and choose a track. The caption text appears only for the video that is opened from a stream." />
+
+        <HorizontalStackLayout Grid.Row="1" Spacing="12">
+            <Button Clicked="OpenHls" Text="1. HLS from a URL" />
+            <Button Clicked="OpenResource" Text="2. MKV from a resource" />
+            <Button Clicked="OpenStream" Text="3. Same MKV from a stream" />
+        </HorizontalStackLayout>
+
+        <Label x:Name="OpenedLabel" Grid.Row="2" Text="Nothing opened" />
+
+        <toolkit:MediaElement
+            x:Name="Player"
+            Grid.Row="3"
+            ShouldAutoPlay="True"
+            ShouldLoopPlayback="True"
+            ShouldMute="True"
+            ShouldShowPlaybackControls="True" />
+    </Grid>
+
+</ContentPage>
